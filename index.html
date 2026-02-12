@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine?</title>
+
+<style>
+body {
+margin: 0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+overflow-x: hidden;
+text-align: center;
+color: white;
+}
+
+/* Center container */
+.container {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 20px;
+transition: opacity 0.8s ease;
+}
+
+h1 {
+font-size: 2rem;
+max-width: 90%;
+animation: fadeIn 1.5s ease forwards;
+text-shadow: 2px 2px gray;
+}
+
+.buttons {
+margin-top: 30px;
+position: relative;
+}
+
+button {
+padding: 15px 25px;
+font-size: 1.1rem;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+#yesBtn {
+background-color: #ff4d6d;
+color: white;
+margin-right: 15px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#yesBtn:hover {
+transform: scale(1.1);
+}
+
+#noBtn {
+background-color: white;
+color: #ff4d6d;
+position: absolute;
+}
+
+/* Collage Section */
+#gallerySection {
+display: none;
+padding: 20px;
+animation: fadeIn 1.5s ease forwards;
+}
+
+.gallery {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+gap: 10px;
+margin-top: 20px;
+}
+
+.gallery img {
+width: 100%;
+border-radius: 15px;
+object-fit: cover;
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+animation: float 4s ease-in-out infinite;
+}
+
+/* Floating hearts */
+.heart {
+position: fixed;
+bottom: -20px;
+font-size: 20px;
+animation: rise 6s linear infinite;
+opacity: 0.7;
+}
+
+/* Animations */
+@keyframes rise {
+0% { transform: translateY(0) scale(1); opacity: 0.7; }
+100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+@keyframes float {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainSection">
+<h1>Hey Snugums 😍..</h1>
+<br/><br/>
+<h1>Will you make my year and be my Valentine? ❤️</h1>
+
+<div class="buttons">
+<button id="yesBtn">Yes 💕</button>
+<button id="noBtn">No 🙈</button>
+</div>
+</div>
+
+<div id="gallerySection">
+<h1>You just made me the happiest man in the world ❤️</h1>
+
+<div class="gallery">
+<img src="images/pic1.jpg">
+<img src="images/pic2.jpg">
+<img src="images/pic3.jpg">
+<img src="images/pic4.jpg">
+<img src="images/pic5.jpg">
+<img src="images/pic6.jpg">
+</div>
+<br/>
+<br/>
+<h1>I Love You my Snugums ❤️❤️❤️</h1>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const mainSection = document.getElementById("mainSection");
+const gallerySection = document.getElementById("gallerySection");
+
+// Make NO button fixed to viewport
+noBtn.style.position = "fixed";
+
+// Move button safely inside visible screen
+function moveButton() {
+  const buttonWidth = noBtn.offsetWidth;
+  const buttonHeight = noBtn.offsetHeight;
+
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+
+  const safePadding = 20;
+
+  const maxX = viewportWidth - buttonWidth - safePadding;
+  const maxY = viewportHeight - buttonHeight - safePadding;
+
+  const randomX = Math.max(safePadding, Math.random() * maxX);
+  const randomY = Math.max(safePadding, Math.random() * maxY);
+
+  noBtn.style.left = randomX + "px";
+  noBtn.style.top = randomY + "px";
+}
+
+// Desktop
+noBtn.addEventListener("mouseenter", moveButton);
+
+// Mobile
+noBtn.addEventListener("touchstart", function(e) {
+  e.preventDefault();
+  moveButton();
+});
+
+// YES button
+yesBtn.addEventListener("click", () => {
+  mainSection.style.opacity = "0";
+
+  setTimeout(() => {
+    mainSection.style.display = "none";
+    gallerySection.style.display = "block";
+    startHearts();
+  }, 800);
+});
+
+// Floating hearts
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 400);
+}
+</script>
+
+
+
+</body>
+</html>
